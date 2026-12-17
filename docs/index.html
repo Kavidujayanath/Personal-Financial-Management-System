@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyFinance | Personal Finance</title><link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">M</div><div><b>MyFinance</b><small>PERSONAL FINANCE</small></div></div><div style="margin:14px 10px;padding:10px;border-radius:10px;background:#fff4df;color:#875b17;font-size:11px;line-height:1.5"><b>DEMO MODE</b><br>Sample data only · Changes stay in this browser</div>
+ <div class="nav-label">WORKSPACE</div>
+ <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+ <button class="nav" data-page="transactions">⇄ <span>Transactions</span></button>
+ <button class="nav" data-page="loans">▤ <span>Loans</span></button>
+ <button class="nav" data-page="savings">◈ <span>Savings goals</span></button>
+ <button class="nav" data-page="budgets">▧ <span>Budgets</span></button>
+ <div class="side-bottom"><div class="avatar">K</div><div><b>My account</b><small>Personal workspace</small></div></div>
+</aside>
+<main class="main">
+ <header><div><div class="eyebrow">PERSONAL FINANCE / <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Good day. Here's your money overview.</h1><p class="sub">A clear picture of where your money goes and how it grows.</p></div><div class="header-actions"><span class="date-pill" id="today"></span><button class="primary" onclick="openModal('transaction')">＋ Add transaction</button></div></header>
+ <section id="overview-page">
+  <div class="section-head"><div><h2>Monthly overview</h2><p>Your financial snapshot for this month</p></div><input type="month" id="month-filter"></div>
+  <div class="cards">
+   <div class="metric"><div class="metric-top"><span>Total income</span><span class="metric-icon green">↗</span></div><strong id="income-total">Rs. 0.00</strong><small class="positive">Money received this month</small></div>
+   <div class="metric"><div class="metric-top"><span>Total expenses</span><span class="metric-icon red">↘</span></div><strong id="expense-total">Rs. 0.00</strong><small class="muted">Money spent this month</small></div>
+   <div class="metric"><div class="metric-top"><span>Net cash flow</span><span class="metric-icon blue">◈</span></div><strong id="net-total">Rs. 0.00</strong><small class="muted">Income minus expenses</small></div>
+   <div class="metric"><div class="metric-top"><span>Outstanding loans</span><span class="metric-icon orange">▤</span></div><strong id="loan-total">Rs. 0.00</strong><small class="muted">Remaining loan balances</small></div>
+  </div>
+  <div class="grid-two">
+   <div class="panel"><div class="panel-head"><div><h3>Cash flow</h3><p>Income compared with expenses</p></div><span class="tag">THIS MONTH</span></div><div class="chart-wrap"><canvas id="flowChart"></canvas><div id="chart-empty" class="empty-chart">Add transactions to see your cash flow.</div></div></div>
+   <div class="panel"><div class="panel-head"><div><h3>Savings progress</h3><p>Your total saved across goals</p></div><span class="tag">ALL GOALS</span></div><div class="saving-summary"><div class="saving-ring" id="saving-ring"><span id="saving-percent">0%</span></div><div><strong id="saving-total">Rs. 0.00</strong><small>Total saved so far</small><p id="saving-caption">Create a savings goal to start tracking progress.</p></div></div><button class="text-button" onclick="navigate('savings')">Manage savings goals →</button></div>
+  </div>
+  <div class="panel recent"><div class="panel-head"><div><h3>Recent transactions</h3><p>Your latest income and expenses</p></div><button class="text-button" onclick="navigate('transactions')">View all →</button></div><div id="recent-list"></div></div>
+ </section>
+ <section id="transactions-page" class="hidden">
+  <div class="section-head"><div><h2>Transactions</h2><p>Record and review every rupee in and out.</p></div><button class="primary" onclick="openModal('transaction')">＋ Add transaction</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>DETAILS</th><th>TYPE</th><th>DATE</th><th>PAYMENT</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody id="transactions-table"></tbody></table></div></div>
+ </section>
+ <section id="loans-page" class="hidden">
+  <div class="section-head"><div><h2>Loan management</h2><p>Keep track of balances and monthly repayments.</p></div><button class="primary" onclick="openModal('loan')">＋ Add loan</button></div><div id="loans-list" class="cards"></div>
+ </section>
+ <section id="savings-page" class="hidden">
+  <div class="section-head"><div><h2>Savings goals</h2><p>Give your savings a purpose and track your progress.</p></div><button class="primary" onclick="openModal('saving')">＋ New goal</button></div><div id="savings-list" class="cards"></div>
+ </section>
+ <section id="budgets-page" class="hidden">
+  <div class="section-head"><div><h2>Monthly budgets</h2><p>Set spending limits and stay intentional with your money.</p></div><button class="primary" onclick="openModal('budget')">＋ Create budget</button></div><div id="budgets-list" class="cards"></div>
+ </section>
+ <footer>Demo project · Sample data only · MyFinance <span>•</span> Personal financial workspace <span class="footer-right">Amounts shown in LKR (Rs.)</span></footer>
+</main>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">MYFINANCE / ENTRY</div><h2 id="modal-title">Add transaction</h2></div><button class="close" onclick="closeModal()">×</button></div><form id="entry-form"><div id="form-fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save entry</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="./app.js"></script>
+</body></html>
